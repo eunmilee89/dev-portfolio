@@ -41,9 +41,10 @@ export function CodingTestTable({
         <tbody>
           {posts.map(({ slug, title, summary, tags, date }, index) => (
             // 제목 링크의 ::after가 행 전체를 덮어 행 어디를 눌러도 이동한다
+            // Safari는 tr의 position: relative를 기준점으로 쓰지 않아, transform으로 containing block을 만든다
             <tr
               key={slug}
-              className="relative transition-colors duration-200 hover:bg-primary/5 focus-within:bg-primary/5"
+              className="relative [transform:scale(1)] transition-colors duration-200 hover:bg-primary/5 focus-within:bg-primary/5"
             >
               <td className="text-center font-mono text-xs text-secondary">
                 {firstRowNumber - index}

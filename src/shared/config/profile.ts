@@ -1,4 +1,4 @@
-export const RESUME_PATH = "/files/이은미_이력서.pdf";
+export const RESUME_PATH = "/files/resume-eunmi.pdf";
 
 export const SOCIAL_LINKS = {
   github: "https://github.com/eunmilee89",

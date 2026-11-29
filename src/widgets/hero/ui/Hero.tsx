@@ -60,7 +60,7 @@ export function Hero() {
           width={500}
           height={500}
           className="w-56 h-56 md:w-72 md:h-72 min-[64.0625rem]:w-[500px] min-[64.0625rem]:h-[500px] block animate-rise-in [animation-delay:150ms] motion-reduce:animate-none"
-          priority
+          loading="eager"
         />
       </div>
     </div>
