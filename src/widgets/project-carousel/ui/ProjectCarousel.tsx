@@ -6,6 +6,8 @@ import { ProjectCard, type Project } from "@/entities/project";
 
 /** 프레임당 이동 픽셀. 카드 내용을 읽을 수 있을 만큼 느리게 둔다 */
 const AUTO_SCROLL_SPEED = 1;
+/** 복제 슬라이드는 탭 순서에서 뺀다 */
+const SKIP_TAB_INDEX = -1;
 /** loop는 슬라이드 전체 폭이 뷰포트보다 충분히 넓어야 동작하므로, 프로젝트가 적으면 반복해서 채운다 */
 const MIN_SLIDE_COUNT = 6;
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
@@ -49,13 +51,17 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
     <div ref={emblaRef} className="-mx-8 overflow-hidden md:mx-0">
       <ul className="flex touch-pan-y">
         {createSlides(projects).map(({ key, project, isClone }) => (
-          // 반복용 복제 슬라이드는 스크린 리더 · 탭 이동에서 제외해 같은 프로젝트가 중복 노출되지 않게 한다
+          // 반복용 복제 슬라이드는 스크린 리더 · 탭 이동에서만 제외해 중복 노출을 막는다.
+          // inert는 마우스 호버 · 클릭까지 막아버리므로 쓰지 않는다
           <li
             key={key}
-            inert={isClone}
+            aria-hidden={isClone || undefined}
             className="min-w-0 shrink-0 basis-[90%] pl-4 md:basis-1/2 md:pl-10"
           >
-            <ProjectCard {...project} />
+            <ProjectCard
+              {...project}
+              tabIndex={isClone ? SKIP_TAB_INDEX : undefined}
+            />
           </li>
         ))}
       </ul>
