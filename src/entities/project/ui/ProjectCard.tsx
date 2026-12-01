@@ -6,7 +6,9 @@ import type { Project } from "../model/types";
 type ProjectCardProps = Pick<
   Project,
   "slug" | "title" | "tagline" | "heroMedia" | "badge"
->;
+> & {
+  tabIndex?: number;
+};
 
 export function ProjectCard({
   slug,
@@ -14,9 +16,14 @@ export function ProjectCard({
   tagline,
   heroMedia,
   badge,
+  tabIndex,
 }: ProjectCardProps) {
   return (
-    <Link href={`/projects/${slug}`} className="group block">
+    <Link
+      href={`/projects/${slug}`}
+      tabIndex={tabIndex}
+      className="group block"
+    >
       <div className="relative">
         <MediaFrame
           media={heroMedia ?? { alt: title }}
