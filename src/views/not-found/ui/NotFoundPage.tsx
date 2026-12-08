@@ -6,7 +6,7 @@ export function NotFoundPage() {
   return (
     // 헤더·푸터를 뺀 남은 화면 높이 안에서 세로 중앙에 오도록 한다.
     // 두 높이의 합이 화면 크기마다 달라(132px · 136px · 148px) 1px만 넘쳐도 스크롤이 생기므로 구간별로 맞춘다
-    <section className="flex min-h-[calc(100dvh-8.25rem)] md:min-h-[calc(100dvh-8.5rem)] lg:min-h-[calc(100dvh-9.25rem)] flex-col items-center justify-center text-center animate-rise-in motion-reduce:animate-none">
+    <section className="flex min-h-[calc(100dvh-8.25rem)] md:min-h-[calc(100dvh-8.5rem)] lg:min-h-[calc(100dvh-9.25rem)] flex-col items-center justify-center text-center animate-rise-in motion-reduce:animate-none perf-low:animate-none">
       <h1 className="text-7xl font-black tracking-tight md:text-9xl">
         <GradientText>404</GradientText>
       </h1>

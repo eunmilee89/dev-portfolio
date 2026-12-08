@@ -25,7 +25,7 @@ export function Timeline({ items }: TimelineProps) {
             <div
               className={`absolute -left-2.25 top-0 w-4 h-4 rounded-full border-2 transition-all duration-300 ${
                 isActive
-                  ? "bg-primary border-primary scale-110 animate-glow-pulse"
+                  ? "bg-primary border-primary scale-110 animate-glow-pulse perf-low:animate-none"
                   : "bg-background border-line"
               }`}
             />

@@ -12,7 +12,7 @@ export function ContactSentNotice() {
       ref={focusOnMount}
       tabIndex={-1}
       role="status"
-      className="flex animate-rise-in flex-col items-center py-16 text-center outline-none"
+      className="flex animate-rise-in perf-low:animate-none flex-col items-center py-16 text-center outline-none"
     >
       <TbCircleCheckFilled aria-hidden className="size-16 text-primary" />
       <p className="mt-5 text-2xl font-bold text-foreground">메일을 보냈어요!</p>
