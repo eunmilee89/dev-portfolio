@@ -11,7 +11,7 @@ export function GradientText({ children, className }: GradientTextProps) {
   return (
     <span
       className={cn(
-        "bg-[linear-gradient(to_right,#34d399,#2dd4bf,#f538f8,#34d399)] bg-size-[200%_auto] bg-clip-text text-transparent animate-gradient-flow motion-reduce:animate-none",
+        "bg-[linear-gradient(to_right,#34d399,#2dd4bf,#f538f8,#34d399)] bg-size-[200%_auto] bg-clip-text text-transparent animate-gradient-flow motion-reduce:animate-none perf-low:animate-none",
         className,
       )}
     >

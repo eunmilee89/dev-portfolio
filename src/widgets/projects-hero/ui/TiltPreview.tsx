@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, type PointerEvent, type ReactNode } from "react";
+import { isLowPerformanceDevice } from "@/shared/lib";
 
 const MAX_TILT_DEG = 12;
 
@@ -18,6 +19,8 @@ export function TiltPreview({ children }: TiltPreviewProps) {
   };
 
   const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    // 3D 변형을 매 프레임 다시 합성해야 해서 저사양 기기에서는 끊긴다
+    if (isLowPerformanceDevice()) return;
     const rect = event.currentTarget.getBoundingClientRect();
     // 카드 중심을 0으로 두고 -0.5 ~ 0.5 범위로 정규화한다
     const offsetX = (event.clientX - rect.left) / rect.width - 0.5;

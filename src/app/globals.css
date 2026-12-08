@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* public/scripts/perf-tier.js가 저사양 기기로 판단하면 <html data-perf="low">를 붙인다 */
+@custom-variant perf-low (&:where([data-perf="low"], [data-perf="low"] *));
+
 @theme {
   --font-sans:
     "Pretendard Variable", -apple-system, BlinkMacSystemFont, system-ui,

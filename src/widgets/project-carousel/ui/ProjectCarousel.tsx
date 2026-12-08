@@ -3,6 +3,7 @@
 import AutoScroll from "embla-carousel-auto-scroll";
 import useEmblaCarousel from "embla-carousel-react";
 import { ProjectCard, type Project } from "@/entities/project";
+import { isLowPerformanceDevice } from "@/shared/lib";
 
 /** 프레임당 이동 픽셀. 카드 내용을 읽을 수 있을 만큼은 느리게 둔다 */
 const AUTO_SCROLL_SPEED = 2;
@@ -41,6 +42,7 @@ function createSlides(projects: Project[]): Slide[] {
 export function ProjectCarousel({ projects }: ProjectCarouselProps) {
   const [emblaRef] = useEmblaCarousel({ loop: true, dragFree: true }, [
     AutoScroll({
+      active: !isLowPerformanceDevice(),
       speed: AUTO_SCROLL_SPEED,
       stopOnInteraction: false,
       stopOnMouseEnter: true,
