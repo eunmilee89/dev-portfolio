@@ -11,6 +11,8 @@ const SKIP_TAB_INDEX = -1;
 /** loop는 슬라이드 전체 폭이 뷰포트보다 충분히 넓어야 동작하므로, 프로젝트가 적으면 반복해서 채운다 */
 const MIN_SLIDE_COUNT = 6;
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+/** iOS는 탭할 때 가짜 mouseenter를 보내고 다른 곳을 탭하기 전까지 mouseleave를 보내지 않아, 호버 정지가 풀리지 않는다 */
+const HOVER_NONE_QUERY = "(hover: none)";
 
 interface ProjectCarouselProps {
   projects: Project[];
@@ -42,7 +44,10 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
       speed: AUTO_SCROLL_SPEED,
       stopOnInteraction: false,
       stopOnMouseEnter: true,
-      breakpoints: { [REDUCED_MOTION_QUERY]: { active: false } },
+      breakpoints: {
+        [REDUCED_MOTION_QUERY]: { active: false },
+        [HOVER_NONE_QUERY]: { stopOnMouseEnter: false },
+      },
     }),
   ]);
 
